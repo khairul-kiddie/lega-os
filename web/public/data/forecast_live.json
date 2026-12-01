@@ -1,232 +1,232 @@
 {
- "generated_at": "2026-11-30T03:39+00:00",
- "issued_for": "2026-11-30",
+ "generated_at": "2026-12-01T11:08+00:00",
+ "issued_for": "2026-12-01",
  "stale": false,
  "source": "Open-Meteo forecast API (16-day) + LightGBM quantile models",
- "lag_source": "NASA POWER near-real-time, last data 2026-11-24",
+ "lag_source": "NASA POWER near-real-time, last data 2026-11-26",
  "note": "Backtest validates day-1 accuracy only; days 8–14 are medium confidence and not separately backtested.",
  "portfolio_kwp": 1530,
  "demand_mwh_day": 4.7,
  "days": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "horizon": 1,
    "confidence": "high",
-   "p50": 5.7,
-   "p90": 4.7,
-   "p10": 6.2,
-   "kwh_kwp": {
-    "p50": 3.704,
-    "p90": 3.054,
-    "p10": 4.065
-   },
-   "rain_mm": 17.4,
-   "cloud_pct": 92
-  },
-  {
-   "date": "2026-12-02",
-   "horizon": 2,
-   "confidence": "high",
-   "p50": 6.1,
-   "p90": 5.1,
+   "p50": 6.3,
+   "p90": 5.5,
    "p10": 6.5,
    "kwh_kwp": {
-    "p50": 3.976,
-    "p90": 3.315,
-    "p10": 4.255
+    "p50": 4.12,
+    "p90": 3.578,
+    "p10": 4.227
    },
-   "rain_mm": 17.3,
-   "cloud_pct": 93
+   "rain_mm": 11.2,
+   "cloud_pct": 76
   },
   {
    "date": "2026-12-03",
-   "horizon": 3,
-   "confidence": "high",
-   "p50": 5.8,
-   "p90": 4.7,
-   "p10": 6.5,
-   "kwh_kwp": {
-    "p50": 3.767,
-    "p90": 3.086,
-    "p10": 4.22
-   },
-   "rain_mm": 6.9,
-   "cloud_pct": 73
-  },
-  {
-   "date": "2026-12-04",
-   "horizon": 4,
+   "horizon": 2,
    "confidence": "high",
    "p50": 6.0,
    "p90": 5.0,
-   "p10": 6.5,
+   "p10": 6.3,
    "kwh_kwp": {
-    "p50": 3.94,
-    "p90": 3.254,
-    "p10": 4.239
+    "p50": 3.919,
+    "p90": 3.269,
+    "p10": 4.132
    },
-   "rain_mm": 6.3,
+   "rain_mm": 9.3,
    "cloud_pct": 84
   },
   {
-   "date": "2026-12-05",
-   "horizon": 5,
+   "date": "2026-12-04",
+   "horizon": 3,
    "confidence": "high",
-   "p50": 6.1,
-   "p90": 4.9,
-   "p10": 6.6,
+   "p50": 5.9,
+   "p90": 4.8,
+   "p10": 6.5,
    "kwh_kwp": {
-    "p50": 3.976,
-    "p90": 3.183,
-    "p10": 4.284
+    "p50": 3.883,
+    "p90": 3.168,
+    "p10": 4.268
    },
-   "rain_mm": 4.8,
+   "rain_mm": 2.8,
+   "cloud_pct": 62
+  },
+  {
+   "date": "2026-12-05",
+   "horizon": 4,
+   "confidence": "high",
+   "p50": 6.4,
+   "p90": 5.2,
+   "p10": 6.5,
+   "kwh_kwp": {
+    "p50": 4.151,
+    "p90": 3.411,
+    "p10": 4.274
+   },
+   "rain_mm": 7.1,
    "cloud_pct": 67
   },
   {
    "date": "2026-12-06",
-   "horizon": 6,
+   "horizon": 5,
    "confidence": "high",
-   "p50": 5.9,
-   "p90": 4.8,
-   "p10": 6.4,
+   "p50": 5.8,
+   "p90": 4.9,
+   "p10": 6.2,
    "kwh_kwp": {
-    "p50": 3.885,
-    "p90": 3.149,
-    "p10": 4.192
+    "p50": 3.807,
+    "p90": 3.19,
+    "p10": 4.056
    },
-   "rain_mm": 0.9,
-   "cloud_pct": 87
+   "rain_mm": 9.6,
+   "cloud_pct": 92
   },
   {
    "date": "2026-12-07",
-   "horizon": 7,
+   "horizon": 6,
    "confidence": "high",
-   "p50": 5.5,
-   "p90": 4.6,
-   "p10": 6.1,
+   "p50": 5.8,
+   "p90": 4.8,
+   "p10": 6.3,
    "kwh_kwp": {
-    "p50": 3.586,
-    "p90": 3.009,
-    "p10": 4.008
+    "p50": 3.791,
+    "p90": 3.16,
+    "p10": 4.112
    },
-   "rain_mm": 12.6,
-   "cloud_pct": 99
+   "rain_mm": 12.9,
+   "cloud_pct": 79
   },
   {
    "date": "2026-12-08",
-   "horizon": 8,
-   "confidence": "medium",
-   "p50": 6.0,
+   "horizon": 7,
+   "confidence": "high",
+   "p50": 5.9,
    "p90": 5.0,
-   "p10": 6.4,
+   "p10": 6.3,
    "kwh_kwp": {
-    "p50": 3.9,
-    "p90": 3.28,
-    "p10": 4.204
+    "p50": 3.88,
+    "p90": 3.297,
+    "p10": 4.109
    },
-   "rain_mm": 9.0,
-   "cloud_pct": 85
+   "rain_mm": 11.4,
+   "cloud_pct": 81
   },
   {
    "date": "2026-12-09",
-   "horizon": 9,
+   "horizon": 8,
    "confidence": "medium",
-   "p50": 5.6,
-   "p90": 4.6,
+   "p50": 5.9,
+   "p90": 4.9,
    "p10": 6.2,
    "kwh_kwp": {
-    "p50": 3.658,
-    "p90": 3.004,
-    "p10": 4.079
+    "p50": 3.877,
+    "p90": 3.227,
+    "p10": 4.03
    },
    "rain_mm": 6.0,
    "cloud_pct": 99
   },
   {
    "date": "2026-12-10",
-   "horizon": 10,
+   "horizon": 9,
    "confidence": "medium",
-   "p50": 5.8,
-   "p90": 4.8,
-   "p10": 6.3,
+   "p50": 6.2,
+   "p90": 5.2,
+   "p10": 6.4,
    "kwh_kwp": {
-    "p50": 3.783,
-    "p90": 3.149,
-    "p10": 4.13
+    "p50": 4.043,
+    "p90": 3.406,
+    "p10": 4.215
    },
-   "rain_mm": 12.3,
-   "cloud_pct": 98
+   "rain_mm": 16.8,
+   "cloud_pct": 93
   },
   {
    "date": "2026-12-11",
-   "horizon": 11,
+   "horizon": 10,
    "confidence": "medium",
-   "p50": 5.9,
-   "p90": 5.0,
-   "p10": 6.3,
+   "p50": 5.5,
+   "p90": 4.4,
+   "p10": 5.9,
    "kwh_kwp": {
-    "p50": 3.88,
-    "p90": 3.253,
-    "p10": 4.129
+    "p50": 3.566,
+    "p90": 2.847,
+    "p10": 3.84
    },
-   "rain_mm": 13.5,
-   "cloud_pct": 98
+   "rain_mm": 22.5,
+   "cloud_pct": 97
   },
   {
    "date": "2026-12-12",
-   "horizon": 12,
+   "horizon": 11,
    "confidence": "medium",
-   "p50": 4.7,
-   "p90": 3.8,
-   "p10": 5.3,
+   "p50": 5.9,
+   "p90": 4.6,
+   "p10": 6.1,
    "kwh_kwp": {
-    "p50": 3.088,
-    "p90": 2.485,
-    "p10": 3.446
+    "p50": 3.841,
+    "p90": 2.997,
+    "p10": 3.999
    },
-   "rain_mm": 8.1,
-   "cloud_pct": 100
+   "rain_mm": 29.1,
+   "cloud_pct": 99
   },
   {
    "date": "2026-12-13",
+   "horizon": 12,
+   "confidence": "medium",
+   "p50": 6.0,
+   "p90": 5.0,
+   "p10": 6.2,
+   "kwh_kwp": {
+    "p50": 3.895,
+    "p90": 3.269,
+    "p10": 4.075
+   },
+   "rain_mm": 18.6,
+   "cloud_pct": 98
+  },
+  {
+   "date": "2026-12-14",
    "horizon": 13,
    "confidence": "medium",
    "p50": 5.6,
    "p90": 4.6,
    "p10": 6.1,
    "kwh_kwp": {
-    "p50": 3.634,
-    "p90": 2.99,
-    "p10": 4.001
+    "p50": 3.693,
+    "p90": 3.019,
+    "p10": 3.974
    },
-   "rain_mm": 12.6,
-   "cloud_pct": 97
+   "rain_mm": 11.7,
+   "cloud_pct": 99
   },
   {
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon": 14,
    "confidence": "medium",
-   "p50": 6.1,
-   "p90": 5.0,
-   "p10": 6.4,
+   "p50": 5.2,
+   "p90": 3.7,
+   "p10": 5.5,
    "kwh_kwp": {
-    "p50": 3.979,
-    "p90": 3.282,
-    "p10": 4.183
+    "p50": 3.394,
+    "p90": 2.447,
+    "p10": 3.584
    },
-   "rain_mm": 13.5,
-   "cloud_pct": 99
+   "rain_mm": 13.2,
+   "cloud_pct": 100
   }
  ],
  "days_15_30_typical": {
-  "from": "2026-12-15",
-  "to": "2026-12-30",
+  "from": "2026-12-16",
+  "to": "2026-12-31",
   "p50": 5.3,
   "p90": 3.8,
   "kwh_kwp": {
    "p50": 3.491,
-   "p90": 2.455
+   "p90": 2.459
   },
   "basis": "Same calendar days, 2015–2025 (pvlib on NASA POWER)"
  }
