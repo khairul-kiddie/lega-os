@@ -92,18 +92,19 @@ type View = 'lamps' | 'buyers'
 
 export default function Firming() {
   const [params, setParams] = useSearchParams()
-  const view: View = params.get('view') === 'buyers' ? 'buyers' : 'lamps'
-  const tabs = (
+  const view: View = params.get('view') === 'lamps' ? 'lamps' : 'buyers'
+  // Street lamps are run by the city council, not SDP, so the lamp view is no longer shown (reachable via ?view=lamps).
+  const tabs = view === 'lamps' ? (
     <Segmented
       label="Forecast for"
       value={view}
-      onChange={(v) => setParams(v === 'buyers' ? { view: 'buyers' } : {}, { replace: true })}
+      onChange={(v) => setParams(v === 'lamps' ? { view: 'lamps' } : {}, { replace: true })}
       options={[
-        { id: 'lamps', label: 'Street lamps' },
         { id: 'buyers', label: 'Business buyers' },
+        { id: 'lamps', label: 'Street lamps' },
       ]}
     />
-  )
+  ) : null
   if (view === 'buyers') return <BuyerForecast tabs={tabs} />
   return (
     <>
@@ -135,7 +136,7 @@ function BuyerForecast({ tabs }: { tabs: ReactNode }) {
   return (
     <>
       <PageHeader
-        title="Surplus forecast"
+        title="14-day forecast"
         subtitle={`How much of the township’s surplus SDP can safely promise ${target ? target.p.buyer : 'each buyer'} · live weather forecast, sample buyers`}
         right={
           <>

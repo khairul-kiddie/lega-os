@@ -11,6 +11,7 @@ import BatteryController from './pages/BatteryController'
 import StreetLights from './pages/StreetLights'
 import Resident from './pages/Resident'
 import Analysis from './pages/Analysis'
+import Investment from './pages/Investment'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/battery" element={<BatteryController />} />
         <Route path="/streetlights" element={<StreetLights />} />
         <Route path="/leasing" element={<Leasing />} />
+        <Route path="/investment" element={<Investment />} />
         <Route path="/analysis" element={<Analysis />} />
         <Route path="/insights" element={<Insights />} />
         <Route path="/firming" element={<Firming />} />

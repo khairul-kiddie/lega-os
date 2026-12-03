@@ -18,6 +18,9 @@ import { leaseItemSat, leasingStore, useStore } from '../lib/store'
 import { loadRoofs, type SatRoof, type TownshipIndex } from '../lib/townships'
 import { assetStore, assetsFromFacilities, evaluate, roofKwpFor, type PlannerData } from '../lib/planner'
 
+// Street lamps are owned and run by the city council (MBSA) / JKR / TNB, not SDP, so they are left out of the pitch.
+const SHOW_LAMPS = false
+
 /** The planner's sizing for each facility, so this map and the planner always show the same numbers.
  *  Uses the planner's saved entry when there is one (it may have been edited), otherwise the planner's defaults. */
 export interface Sizing { kwp: number; battery: number; backup: number; goal: string; plannerId: string | null }
@@ -101,7 +104,7 @@ export default function Community({ embedded = false }: { embedded?: boolean }) 
       <PageHeader
         eyebrow={embedded ? 'Community energy planner' : 'Community first'}
         title={embedded ? 'Township map' : 'Community energy plan'}
-        subtitle="Every school, surau, hall and clinic powered by the township’s own roofs, and every street lamp kept lit, before any power is sold to businesses."
+        subtitle="Every school, surau, hall and clinic powered by the township’s own roofs before any power is sold to businesses."
         right={
           cidx && (
             <label className="flex items-center gap-2 text-sm text-muted">
@@ -117,22 +120,22 @@ export default function Community({ embedded = false }: { embedded?: boolean }) 
       {(!plan || !meta || !s || !cidx) && !error && <p className="text-muted">Loading…</p>}
       {plan && meta && s && cidx && (
         <>
-          <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <Kpi label="Community buildings powered" value={`${powered} of ${s.facilities}`}
               hint={s.facilities ? `${s.self} from their own roof, ${s.shared} with nearby leased roofs` : 'No facilities mapped in OpenStreetMap here yet'} />
-            <Kpi label="Street lamps kept lit" value={fmt(s.lamps)} hint={`Standalone solar lamps · ${s.dark_nights === 0 ? 'no dark nights' : `${fmt(s.dark_nights)} dark nights`} in 11 years of real weather`} />
+            {SHOW_LAMPS && <Kpi label="Street lamps kept lit" value={fmt(s.lamps)} hint={`Standalone solar lamps · ${s.dark_nights === 0 ? 'no dark nights' : `${fmt(s.dark_nights)} dark nights`} in 11 years of real weather`} />}
             <Kpi label="CO₂ avoided" value={fmt(s.co2_t_yr)} unit="t / yr" hint={`${fmt(s.community_mwh_yr)} MWh a year of community power off the grid`} />
             <Kpi label="Left over for local businesses" value={fmt(s.surplus_mwh_yr / 1000, 1)} unit="GWh / yr" hint="Sold to fund batteries, upkeep and the next township" />
           </div>
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
             <section className="card p-4" aria-label="Map">
-              <CommunityMap meta={meta} plan={plan} roofs={roofs} selected={selected} onSelect={(id) => select(id, false)} focusKey={focusKey} />
+              <CommunityMap meta={meta} plan={SHOW_LAMPS ? plan : { ...plan, lamp_groups: [] }} roofs={roofs} selected={selected} onSelect={(id) => select(id, false)} focusKey={focusKey} />
               <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-2 text-sm text-muted" aria-label="Map legend">
                 {(['self', 'shared', 'short'] as const).map((k) => (
                   <li key={k} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-white" style={{ background: STATUS_INFO[k].color }} />{STATUS_INFO[k].label}</li>
                 ))}
-                <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-ink" style={{ background: MAP_COLORS.lamp }} />Solar street lamps (size = lamps)</li>
+                {SHOW_LAMPS && <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-ink" style={{ background: MAP_COLORS.lamp }} />Solar street lamps (size = lamps)</li>}
                 <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm" style={{ background: MAP_COLORS.facilityRoof }} />Roof powering a facility</li>
               </ul>
             </section>
@@ -140,14 +143,14 @@ export default function Community({ embedded = false }: { embedded?: boolean }) 
           </div>
 
           <FacilityTable plan={plan} selected={selected} onSelect={select} sizing={sizing} />
-          <LampSection plan={plan} cidx={cidx} selected={selected} onSelect={select} />
+          {SHOW_LAMPS && <LampSection plan={plan} cidx={cidx} selected={selected} onSelect={select} />}
 
           <section className="card mt-6 grid gap-6 p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center" aria-labelledby="next-h">
             <div>
               <h2 id="next-h" className="text-lg font-semibold">From plan to rooftops</h2>
               <p className="mt-1 text-[15px] text-muted">
                 This plan uses <span className="num font-semibold text-ink">{fmt(s.roofs_used)}</span> roofs, {fmt(s.good_roofs_reserved)} of them from the
-                township’s {fmt(s.good_roofs)} good roofs (street lamps carry their own panels). The other good roofs make about{' '}
+                township’s {fmt(s.good_roofs)} good roofs. The other good roofs make about{' '}
                 <span className="num font-semibold text-ink">{fmt(s.surplus_mwh_yr / 1000, 1)} GWh</span> a year for{' '}
                 <Link to="/portfolio" className="text-primary underline underline-offset-2">local business buyers</Link>, and that income pays for the
                 batteries and upkeep. Community roofs are reserved first, so business plans can’t take them. Power from a leased roof reaches a building over TNB’s wires; SDP owns the panels and batteries on its own property.
@@ -228,10 +231,10 @@ function Detail({ plan, selected, roofs, sizing }: { plan: CommunityPlan; select
     <aside className="card p-6">
       <h2 className="text-lg font-semibold">How the plan works</h2>
       <ol className="mt-3 list-decimal space-y-3 pl-5 text-[15px]">
-        <li><span className="font-medium">Find</span> every school, place of worship, hall and clinic in OpenStreetMap, plus every road that needs lighting.</li>
+        <li><span className="font-medium">Find</span> every school, place of worship, hall and clinic in OpenStreetMap.</li>
         <li><span className="font-medium">Own roof first.</span> Each building uses the roofs on its own grounds.</li>
         <li><span className="font-medium">Neighbours fill the gap.</span> If that isn’t enough for the cloudiest month, good roofs within {fmt(500)} m are leased (CREAM) and their power reaches the building over TNB’s wires.</li>
-        <li><span className="font-medium">Lamps never go dark.</span> Street lamps become standalone solar lamps, each with its own panel and battery, sized so that no night in 11 years of real weather would have gone dark.</li>
+        {SHOW_LAMPS && <li><span className="font-medium">Lamps never go dark.</span> Street lamps become standalone solar lamps, each with its own panel and battery, sized so that no night in 11 years of real weather would have gone dark.</li>}
         <li><span className="font-medium">The rest is sold</span> to local businesses to pay for it all.</li>
       </ol>
       <p className="mt-4 text-sm text-muted">Click a dot on the map or a row below for details.</p>

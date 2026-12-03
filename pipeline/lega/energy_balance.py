@@ -22,7 +22,8 @@ OUT = WEB_DATA / "energy_balance.json"
 HOME_KWH_YR = 4_800                 # SAMPLE: 400 kWh a month per home
 APARTMENT_FLOORS, APARTMENT_M2 = 5, 90  # SAMPLE: dwellings per apartment block = footprint x floors / flat size
 BUSINESS_KWH_M2 = {"commercial": 200, "industrial": 150, "large": 100, "medium": 60, "parking": 5}  # SAMPLE, per m2 of roof
-ROOF_GROUP = {"house": "homes", "terrace": "homes", "apartment": "homes", "commercial": "business", "industrial": "business",
+# CREAM only allows landed houses (Guidelines cl. 8.1), so apartment roofs are kept apart from "homes".
+ROOF_GROUP = {"house": "homes", "terrace": "homes", "apartment": "apartments", "commercial": "business", "industrial": "business",
               "large": "business", "medium": "business", "parking": "business", "public": "public"}
 
 
@@ -36,11 +37,13 @@ def dwellings(cls: str, units: int, area: float) -> int:
 
 def balance(tid: str, community: dict) -> dict:
     d = read_township(tid)
-    gen = {"homes": 0.0, "business": 0.0, "public": 0.0}
-    homes, business_mwh = 0, 0.0
+    gen = {"homes": 0.0, "apartments": 0.0, "business": 0.0, "public": 0.0}
+    homes, landed, business_mwh = 0, 0, 0.0
     for cls, units, area, mwh in zip(d["cls"], d["units"], d["area"], d["mwh"]):
         gen[ROOF_GROUP[cls]] += mwh
         homes += dwellings(cls, units, area)
+        if cls in ("house", "terrace"):
+            landed += units
         business_mwh += area * BUSINESS_KWH_M2.get(cls, 0) / 1000
     s = community["summary"]
     use = {"homes": homes * HOME_KWH_YR / 1000, "business": business_mwh,
@@ -53,6 +56,7 @@ def balance(tid: str, community: dict) -> dict:
         "use": {k: round(v, 1) for k, v in use.items()},
         "cover": round(g / u, 3) if u else None,
         "homes": homes,
+        "landed_homes": landed,
         "roofs": len(d["id"]),
         "facilities": s["facilities"],
         "lamps": s["lamps"],

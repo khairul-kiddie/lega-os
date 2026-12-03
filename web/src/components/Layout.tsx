@@ -3,15 +3,17 @@ import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { useJson } from '../lib/data'
 import type { TownshipIndex } from '../lib/townships'
 
-const NAV: { to: string; label: string; badge?: string }[] = [
-  { to: '/map', label: 'Roof map' },
-  { to: '/planner', label: 'Community energy planner' },
-  { to: '/leasing', label: 'Leasing list' },
-  { to: '/battery', label: 'Battery controller' },
-  { to: '/streetlights', label: 'Street-light watch' },
-  { to: '/kulai', label: 'Plan a new township', badge: 'Kulai' },
-  { to: '/analysis', label: 'Energy analysis' },
-  { to: '/insights', label: 'Model insights' },
+const NAV: { to: string; label: string; badge?: string; section: string }[] = [
+  { to: '/map', label: 'Roof map', section: 'Roofs & townships' },
+  { to: '/leasing', label: 'Leasing list', section: 'Roofs & townships' },
+  { to: '/kulai', label: 'Plan a new township', badge: 'Kulai', section: 'Roofs & townships' },
+  { to: '/analysis', label: 'Energy analysis', section: 'Roofs & townships' },
+  { to: '/investment', label: 'Investment case', badge: 'New', section: 'Investors & buyers' },
+  { to: '/firming', label: '14-day forecast', section: 'Investors & buyers' },
+  { to: '/portfolio', label: 'Buyer portfolios', section: 'Investors & buyers' },
+  { to: '/battery', label: 'Battery controller', section: 'Operations & community' },
+  { to: '/planner', label: 'Community energy planner', section: 'Operations & community' },
+  { to: '/insights', label: 'Model insights', section: 'Operations & community' },
 ]
 
 export function SunLogo({ className = 'h-7 w-7' }: { className?: string }) {
@@ -42,6 +44,8 @@ function useContext(): [string, string] {
   if (pathname.startsWith('/battery')) return ['Battery controller', 'City of Elmina (sample sites)']
   if (pathname.startsWith('/streetlights')) return ['Street-light watch', 'City of Elmina (sample fleet)']
   if (pathname.startsWith('/kulai')) return ['Design stage', 'Kulai, Johor (sample layout)']
+  if (pathname.startsWith('/firming')) return ['14-day forecast', 'Elmina portfolio']
+  if (pathname.startsWith('/investment')) return ['Investment case', 'Elmina pilot (sample prices)']
   if (pathname.startsWith('/analysis')) return ['Energy analysis', 'All SDP townships']
   if (pathname.startsWith('/portfolio')) return ['Commercial buyers', 'Fund community projects']
   return ['Township', 'City of Elmina']
@@ -62,20 +66,23 @@ export default function Layout() {
           <span className="text-lg font-semibold tracking-wide">LEGA OS</span>
         </div>
         <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-2 md:flex-col md:px-4">
-          {NAV.map((n) => (
+          {NAV.map((n, i) => [
+            n.section !== NAV[i - 1]?.section && (
+              <div key={`h-${n.section}`} className={`hidden px-4 pb-1 text-xs font-medium text-white/55 md:block ${i ? 'pt-4' : ''}`}>{n.section}</div>
+            ),
             <NavLink
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `flex min-h-[52px] items-center gap-3 whitespace-nowrap rounded-lg px-4 text-[15px] transition-colors ${
+                `flex min-h-[44px] items-center gap-3 whitespace-nowrap rounded-lg px-4 text-[15px] transition-colors ${
                   isActive ? 'bg-white/10 font-semibold text-white' : 'text-white/80 hover:bg-white/5 hover:text-white'
                 }`
               }
             >
               {n.label}
               {n.badge && <span className="ml-auto hidden rounded border border-white/50 px-1.5 py-px text-[11px] text-white/85 sm:inline">{n.badge}</span>}
-            </NavLink>
-          ))}
+            </NavLink>,
+          ])}
         </nav>
         <NavLink to="/resident" className="mx-4 mt-4 hidden min-h-touch items-center rounded-lg px-4 text-xs text-white/70 hover:bg-white/5 hover:text-white md:flex">
           Resident app (mock) →
